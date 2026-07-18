@@ -1,0 +1,16 @@
+[Unit]
+Description=MCP CloudMusic
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/mcp-cloud/cloud_music
+ExecStart=/opt/mcp-cloud/cloud_music/.venv/bin/python3 /opt/mcp-cloud/cloud_music/run_standalone.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/mcp/cloudmusic-mcp.log
+StandardError=append:/var/log/mcp/cloudmusic-mcp.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=Chrome MCP Bridge
+After=network.target chrome-cdp.service
+Requires=chrome-cdp.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/mcp-cloud
+ExecStart=/usr/bin/python3 /opt/mcp-cloud/chrome_mcp_bridge.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/mcp/chrome-bridge.log
+StandardError=append:/var/log/mcp/chrome-bridge.log
+
+[Install]
+WantedBy=multi-user.target

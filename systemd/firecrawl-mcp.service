@@ -1,0 +1,16 @@
+[Unit]
+Description=MCP Firecrawl Local
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/mcp-cloud
+ExecStart=/usr/bin/python3 /opt/mcp-cloud/firecrawl_local_mcp.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/mcp/firecrawl-mcp.log
+StandardError=append:/var/log/mcp/firecrawl-mcp.log
+
+[Install]
+WantedBy=multi-user.target

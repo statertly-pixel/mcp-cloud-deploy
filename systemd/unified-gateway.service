@@ -1,0 +1,16 @@
+[Unit]
+Description=MCP Unified Gateway
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/mcp-cloud
+ExecStart=/usr/bin/python3 /opt/mcp-cloud/unified_gateway.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/mcp/unified-gateway.log
+StandardError=append:/var/log/mcp/unified-gateway.log
+
+[Install]
+WantedBy=multi-user.target

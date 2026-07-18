@@ -1,0 +1,16 @@
+[Unit]
+Description=MCP Web Fetch/Scrape
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/mcp-cloud
+ExecStart=/usr/bin/python3 /opt/mcp-cloud/web_mcp.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/mcp/web-mcp.log
+StandardError=append:/var/log/mcp/web-mcp.log
+
+[Install]
+WantedBy=multi-user.target

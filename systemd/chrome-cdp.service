@@ -1,0 +1,13 @@
+[Unit]
+Description=Headless Chrome for CDP
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/google-chrome --remote-debugging-port=9223 --remote-allow-origins=* --headless --disable-gpu --no-first-run --no-default-browser-check --user-data-dir=/opt/mcp-cloud/chrome-profile
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

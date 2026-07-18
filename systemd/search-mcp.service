@@ -1,0 +1,16 @@
+[Unit]
+Description=MCP Search & Knowledge
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/mcp-cloud
+ExecStart=/usr/bin/python3 /opt/mcp-cloud/search_mcp.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/mcp/search-mcp.log
+StandardError=append:/var/log/mcp/search-mcp.log
+
+[Install]
+WantedBy=multi-user.target

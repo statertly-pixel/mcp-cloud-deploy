@@ -1,0 +1,85 @@
+{
+  "jobs": [
+    {
+      "id": "c077b6ec1119",
+      "name": "weekly-knowledge-maintenance",
+      "prompt": "\u6267\u884c\u6bcf\u5468\u77e5\u8bc6\u5e93\u7ef4\u62a4\u4efb\u52a1\u3002\u8bf7\u6309\u4ee5\u4e0b\u6b65\u9aa4\u64cd\u4f5c\uff1a\n\n## \u7b2c\u4e00\u6b65\uff1a\u6536\u96c6\u6570\u636e\n1. \u7528 memory \u5de5\u5177\u8bfb\u53d6\u6240\u6709\u7528\u6237\u753b\u50cf\u4fe1\u606f\uff08target='user'\uff09\u548c\u4f60\u81ea\u5df1\u7684\u8bb0\u5fc6\uff08target='memory'\uff09\n2. \u7528 session_search \u641c\u7d22\u6700\u8fd17\u5929\u7684\u91cd\u8981\u4f1a\u8bdd\u6458\u8981\uff08query='\u91cd\u8981 OR \u5b8c\u6210 OR \u9879\u76ee OR \u914d\u7f6e', sort='newest', limit=5\uff09\n3. \u901a\u8fc7 curl \u67e5\u8be2\u5f53\u524d\u77e5\u8bc6\u5e93\uff1a\n   ```\n   curl -s \"http://192.168.1.88:8080/api/search?q=\"\n   ```\n\n## \u7b2c\u4e8c\u6b65\uff1a\u6e05\u7406\u8fc7\u671f\u5185\u5bb9\n\u67e5\u8be2 memories \u8868\u4e2d\u6240\u6709\u6761\u76ee\uff0c\u8bc6\u522b\u5e76\u5220\u9664\u4ee5\u4e0b\u7c7b\u578b\uff1a\n- \u6d4b\u8bd5\u6570\u636e\uff08tags \u5305\u542b 'test' \u4e14 importance <= 5 \u4e14\u8d85\u8fc7 7 \u5929\uff09\n- \u65e7\u5feb\u7167\uff08tags \u5305\u542b 'snapshot'\uff0c\u4fdd\u7559\u6700\u8fd1\u7684 3 \u6761\uff0c\u5220\u9664\u66f4\u65e9\u7684\uff09\n- Android \u6d4b\u8bd5\u6761\u76ee\uff08tags \u5305\u542b 'android,test'\uff09\n- \u91cd\u8981\u5ea6 <= 3 \u4e14\u8d85\u8fc7 30 \u5929\u7684\u4f4e\u4ef7\u503c\u6761\u76ee\n\n\u901a\u8fc7 Python \u6267\u884c\u6e05\u7406\uff1a\n```python\nimport urllib.request, json\nKEY = \"9b2662dc3f1d7fef8c20b130b2422d5f\"\nBASE = \"https://api.sqlpub.com/api/v1\"\n\ndef execute(sql):\n    url = f\"{BASE}/databases/kelivo/execute\"\n    data = json.dumps({\"sql\": sql}).encode()\n    req = urllib.request.Request(url, data=data, method='POST')\n    req.add_header('Authorization', f'Bearer {KEY}')\n    req.add_header('Content-Type', 'application/json')\n    resp = urllib.request.urlopen(req, timeout=10)\n    return json.loads(resp.read().decode())\n```\n\n\u5220\u9664\u547d\u4ee4\u793a\u4f8b\uff1a\n```sql\n-- \u5220\u9664\u8fc7\u671f\u7684\u6d4b\u8bd5\u6570\u636e\nDELETE FROM memories WHERE (tags LIKE '%test%') AND importance <= 5 AND created_at < DATE_SUB(NOW(), INTERVAL 7 DAY)\n\n-- \u5220\u9664\u65e7\u5feb\u7167\uff0c\u4fdd\u7559\u6700\u8fd13\u6761\nDELETE FROM memories WHERE tags LIKE 'snapshot%' AND id NOT IN (SELECT id FROM (SELECT id FROM memories WHERE tags LIKE 'snapshot%' ORDER BY id DESC LIMIT 3) AS keep)\n\n-- \u5220\u9664\u4f4e\u4ef7\u503c\u6761\u76ee\nDELETE FROM memories WHERE importance <= 3 AND created_at < DATE_SUB(NOW(), INTERVAL 30 DAY)\n```\n\n## \u7b2c\u4e09\u6b65\uff1a\u521b\u5efa\u65b0\u5feb\u7167\n\u5c06\u6536\u96c6\u5230\u7684\u6240\u6709\u6570\u636e\u538b\u7f29\u6210\u7ed3\u6784\u5316 JSON\uff0c\u4e0a\u4f20\u4e3a\u65b0\u6761\u76ee\uff1a\n```sql\nINSERT INTO memories (content, agent_id, tags, importance, access_count, created_at, updated_at)\nVALUES ('<\u538b\u7f29\u540e\u7684JSON>', 'weekly-cron', 'snapshot,weekly,<YYYY-MM>', 9, 0, NOW(), NOW())\n```\n\n## \u7b2c\u56db\u6b65\uff1a\u62a5\u544a\n\u5728\u6700\u7ec8\u56de\u590d\u4e2d\u62a5\u544a\uff1a\n- \u5220\u9664\u4e86\u591a\u5c11\u6761\u8fc7\u671f\u5185\u5bb9\n- \u65b0\u5feb\u7167\u7684\u5927\u5c0f\n- \u77e5\u8bc6\u5e93\u5f53\u524d\u603b\u6761\u76ee\u6570",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 1",
+        "display": "0 9 * * 1"
+      },
+      "schedule_display": "0 9 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 4
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-06-28T11:37:45.722957+08:00",
+      "next_run_at": "2026-07-13T09:00:00+08:00",
+      "last_run_at": "2026-07-06T09:03:00.984255+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null
+    },
+    {
+      "id": "bee627cea30a",
+      "name": "webdav-backup",
+      "prompt": "Run the WebDAV backup script to upload Hermes data to Jianguoyun WebDAV. The script at scripts/webdav_backup.py creates a single ZIP and handles auto-deletion of old backups. Execute with --force flag.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "provider_snapshot": "opencode-go",
+      "model_snapshot": "deepseek-v4-flash",
+      "base_url": null,
+      "script": "scripts/webdav_backup.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 1440,
+        "display": "every 1440m"
+      },
+      "schedule_display": "every 1440m",
+      "repeat": {
+        "times": null,
+        "completed": 3
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-07-02T13:33:46.713713+08:00",
+      "next_run_at": "2026-07-07T18:49:50.977325+08:00",
+      "last_run_at": "2026-07-06T18:49:50.977325+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": [
+        "terminal"
+      ],
+      "workdir": null,
+      "fire_claim": null
+    }
+  ],
+  "updated_at": "2026-07-06T18:49:50.978424+08:00"
+}

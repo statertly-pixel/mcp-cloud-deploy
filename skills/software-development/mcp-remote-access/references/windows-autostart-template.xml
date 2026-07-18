@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!--
+MCP Gateway — Windows Task Scheduler task XML
+Installs a user-logon triggered task that starts the MCP gateway
+with auto-restart on failure (up to 3 times, 1 minute apart).
+
+Install:
+  schtasks /Create /TN "MCP-Gateway" /XML "%~dp0task.xml" /F
+
+Run now:
+  schtasks /Run /TN "MCP-Gateway"
+
+Check status:
+  schtasks /Query /TN "MCP-Gateway" /V
+
+Stop:
+  schtasks /End /TN "MCP-Gateway"
+
+Uninstall:
+  schtasks /Delete /TN "MCP-Gateway" /F
+-->
+<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>MCP Gateway — expose desktop MCP tools via HTTP for remote/mobile AI agents</Description>
+  </RegistrationInfo>
+  <Triggers>
+    <LogonTrigger>
+      <Enabled>true</Enabled>
+      <Delay>PT30S</Delay>
+    </LogonTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Author">
+      <RunLevel>HighestAvailable</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <Enabled>true</Enabled>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <AllowStartOnDemand>true</AllowStartOnDemand>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <!-- Restart on failure: up to 3 times, 1 minute apart -->
+    <RestartOnFailure>
+      <Interval>PT1M</Interval>
+      <Count>3</Count>
+    </RestartOnFailure>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>"C:\Users\state\hermes-mcp\start_gateway.bat"</Command>
+    </Exec>
+  </Actions>
+</Task>

@@ -1,0 +1,16 @@
+[Unit]
+Description=MCP Emotion v3
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/mcp-cloud
+ExecStart=/usr/bin/python3 /opt/mcp-cloud/emotion_mcp/emotion_standalone.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/mcp/emotion-mcp.log
+StandardError=append:/var/log/mcp/emotion-mcp.log
+
+[Install]
+WantedBy=multi-user.target

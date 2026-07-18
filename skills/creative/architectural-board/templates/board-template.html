@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>项目名称 · 展板</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@300;400;700&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #d8d4cf; display: flex; flex-direction: column; align-items: center; padding: 30px; gap: 40px; font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif; }
+  .sheet { background: #faf9f5; box-shadow: 0 8px 30px rgba(0,0,0,.25); position: relative; overflow: hidden; }
+  .bg-deco { position: absolute; top: 0; left: 0; right: 0; height: 48%; pointer-events: none; z-index: 0; }
+  .ct { position: relative; z-index: 1; min-height: 100%; display: flex; flex-direction: column; }
+  .top { display: flex; gap: 6mm; }
+  .top .tl { flex: 0 0 36%; }
+  .top .tr { flex: 1; }
+  .mt { font-family: 'Noto Serif SC', serif; font-weight: 900; color: #1a1a1a; letter-spacing: 6px; line-height: 1.0; }
+  .mt .sub { font-family: 'Noto Sans SC', sans-serif; font-weight: 300; color: #999; display: block; letter-spacing: 3px; }
+  .dv { width: 30px; height: 2px; background: #444; }
+  .sh { font-weight: 700; color: #1a1a1a; letter-spacing: 1px; margin-bottom: 2mm; }
+  .sh .sq { display: inline-block; width: 5px; height: 5px; background: #1a1a1a; margin-right: 3px; vertical-align: middle; }
+  .ds { text-align: justify; color: #555; line-height: 1.9; }
+  .rw { position: relative; }
+  .rw img { width: 100%; display: block; border: 1px solid #e5e5e0; }
+  .rlb { position: absolute; bottom: 5px; right: 5px; background: rgba(30,30,30,.6); color: #fff; padding: 2px 10px; letter-spacing: 1px; }
+  .bt { border-top: 1px solid #e0ddd5; margin-top: auto; }
+  .bt-row { display: flex; gap: 6mm; padding-top: 4mm; }
+  .bt-plans { flex: 0 0 38%; }
+  .bt-elevs { flex: 1; }
+  .fb { overflow: hidden; }
+  .fb img { width: 100%; display: block; border: 1px solid #e0ddd5; background: #fff; }
+  .fb + .fb { margin-top: 2.5mm; }
+  .fl { text-align: center; color: #aaa; letter-spacing: 0.5px; margin-top: 0.5mm; font-size: 7pt; }
+  .elev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-bottom: 3mm; }
+  .elev-grid .eb { overflow: hidden; }
+  .elev-grid .eb img { width: 100%; display: block; border: 1px solid #e0ddd5; background: #fff; }
+  .elev-full { overflow: hidden; }
+  .elev-full img { width: 100%; display: block; border: 1px solid #e0ddd5; background: #fff; }
+  .ft { margin-top: 3mm; padding-top: 2mm; border-top: 1px solid #ecebe6; display: flex; justify-content: space-between; color: #ccc; font-size: 6pt; }
+  .a4 { width: 210mm; min-height: 297mm; }
+  .a4 .ct { padding: 7mm 6.5mm 5mm; }
+  .a4 .top { gap: 4mm; margin-bottom: 4mm; }
+  .a4 .mt { font-size: 22pt; } .a4 .mt .sub { font-size: 6.5pt; }
+  .a4 .sh { font-size: 6.5pt; margin-bottom: 1.5mm; }
+  .a4 .ds { font-size: 6pt; }
+  .a4 .dv { margin: 2.5mm 0 3mm; }
+  .a4 .rlb { font-size: 5pt; }
+  .a4 .rw img { max-height: 78mm; object-fit: cover; object-position: 50% 30%; }
+  .a4 .bt-row { gap: 4mm; padding-top: 3mm; }
+  .a4 .elev-grid { gap: 2mm; margin-bottom: 2mm; }
+  .a4 .fb + .fb { margin-top: 1.5mm; }
+  .a4 .fl { font-size: 5.5pt; }
+  .a4 .ft { font-size: 5pt; margin-top: 2mm; }
+  .a3 { width: 297mm; min-height: 420mm; }
+  .a3 .ct { padding: 12mm 11mm 8mm; }
+  .a3 .top { gap: 8mm; margin-bottom: 6mm; }
+  .a3 .mt { font-size: 30pt; } .a3 .mt .sub { font-size: 9pt; }
+  .a3 .sh { font-size: 9pt; margin-bottom: 2.5mm; }
+  .a3 .ds { font-size: 8pt; }
+  .a3 .dv { margin: 4mm 0 5mm; }
+  .a3 .rlb { font-size: 6pt; }
+  .a3 .bt-row { gap: 8mm; padding-top: 5mm; }
+  .a3 .elev-grid { gap: 3.5mm; margin-bottom: 3.5mm; }
+  .a3 .fb + .fb { margin-top: 2.5mm; }
+  .a3 .fl { font-size: 7pt; }
+  .a3 .ft { font-size: 6pt; margin-top: 4mm; }
+  @media print { body { background: #fff; padding: 0; gap: 0; } .sheet { box-shadow: none; page-break-after: always; } img { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="sheet a4">
+  <div class="bg-deco"></div>
+  <div class="ct">
+    <div class="top">
+      <div class="tl">
+        <div class="mt">项目名称<span class="sub">副标题</span></div>
+        <div class="dv"></div>
+        <div class="sh"><span class="sq">■</span> 设计说明</div>
+        <div class="ds">设计说明文字...</div>
+      </div>
+      <div class="tr">
+        <div class="rw"><img src="rendering.jpg" alt="效果图"><div class="rlb">效果图标题</div></div>
+      </div>
+    </div>
+    <div class="bt">
+      <div class="bt-row">
+        <div class="bt-plans">
+          <div class="sh"><span class="sq">■</span> 平面图 <span style="font-weight:400;color:#bbb;font-size:5.5pt;">1:100</span></div>
+          <div class="fb"><img src="plan1.png" alt="一层"><div class="fl">一层平面图</div></div>
+          <div class="fb"><img src="plan2.png" alt="二层"><div class="fl">二层平面图</div></div>
+        </div>
+        <div class="bt-elevs">
+          <div class="sh"><span class="sq">■</span> 立面图 <span style="font-weight:400;color:#bbb;font-size:5.5pt;">1:100</span></div>
+          <div class="elev-grid">
+            <div class="eb"><img src="elev-front.png" alt="正面"><div class="fl">正面立面图</div></div>
+            <div class="eb"><img src="elev-back.png" alt="背面"><div class="fl">背面立面图</div></div>
+          </div>
+          <div class="elev-full"><img src="elev-side.png" alt="侧面"><div class="fl">侧面立面图</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ft"><span>项目名称</span><span>比例 1:100</span><span>2025</span></div>
+  </div>
+</div>
+</body>
+</html>
